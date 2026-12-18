@@ -21,7 +21,10 @@ import MainProgramPage from "./pages/MainProgramPage";
 import RoadToFabs2025 from "./pages/RoadToFabs2025";
 import DrcSipAndLearn from "./pages/DrcSipAndLearn";
 import DialogueKenya from "./pages/DialogueKenya";
-import Register from "./pages/Register"; // ← NEW
+import Register from "./pages/Register";
+import PhotoGallery from "./pages/PhotoGallery";
+import VideoGallery from "./pages/VideoGallery";
+import MediaUpload from "./MediaUpload";
 import {
   nav,
   registerLink,
@@ -30,6 +33,9 @@ import {
   BLOG_PATH,
   ROUTES,
 } from "./data/navigation";
+
+const PHOTO_GALLERY_PATH = "/resources/photo-gallery";
+const VIDEO_GALLERY_PATH = "/resources/video-gallery";
 
 function collectPaths(items, set) {
   items.forEach((item) => {
@@ -56,7 +62,7 @@ secondaryPaths.add(contactLink.path);
   ROUTES.epenaLaw,
   ROUTES.dialogueKenya,
   ROUTES.contact,
-  ROUTES.register,  
+  ROUTES.register,
   ROUTES.accommodation,
   ROUTES.travel,
   ROUTES.sponsorship,
@@ -67,6 +73,8 @@ secondaryPaths.add(contactLink.path);
   ROUTES.fabs2025Speakers,
   ROUTES.roadToFabs2025,
   ROUTES.drcSipAndLearn,
+  PHOTO_GALLERY_PATH,
+  VIDEO_GALLERY_PATH,
 ].forEach((path) => secondaryPaths.delete(path));
 
 function ScrollToTop() {
@@ -109,6 +117,8 @@ export default function App() {
           />
 
           {/* ── Resources ── */}
+          <Route path={PHOTO_GALLERY_PATH} element={<PhotoGallery />} />
+          <Route path={VIDEO_GALLERY_PATH} element={<VideoGallery />} />
           <Route path={ROUTES.accommodation} element={<Accommodation />} />
           <Route path={ROUTES.travel} element={<Travel />} />
           <Route path={ROUTES.sponsorship} element={<SponsorsPage year="2024" />} />
@@ -126,8 +136,13 @@ export default function App() {
           <Route path={ROUTES.fabs2025WhyLagos} element={<WhyLagos />} />
           <Route path={ROUTES.fabs2025Speakers} element={<Speakers2025 />} />
 
-          {/* ── Register ── NEW */}
+          {/* ── Register ── */}
           <Route path={ROUTES.register} element={<Register />} />
+
+          {/* ── Media upload (development only) ── */}
+          {import.meta.env.DEV && (
+            <Route path="/media-upload" element={<MediaUpload />} />
+          )}
 
           {/* Everything else in the nav renders as a generic stub page */}
           {[...secondaryPaths].map((path) => (
