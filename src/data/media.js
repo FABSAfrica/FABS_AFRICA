@@ -58,10 +58,36 @@ export const photos = [
 ];
 
 export const videos = [
+  // Keep this first: heroVideo uses videos[0]
   {
     type: "video",
     src: `${B}/video/upload/v1797557225/FABS_2025_HIGHLIGHTS_SHORTENED_NO_AUDIO_1_1_1.mp4`,
     alt: "FABS 2025 highlights",
+  },
+  // {
+  //   type: "video",
+  //   src: `${B}/video/upload/v1798022383/FABS_2025_HIGHLIGHTS_SHORTENED_NO_AUDIO_2.mp4`,
+  //   alt: "FABS 2025 short highlights, part 2",
+  // },
+  {
+    type: "video",
+    src: `${B}/video/upload/v1798021251/FABS_2025_HIGHLIGHTS_1_1.mp4`,
+    alt: "FABS 2025 extended highlights",
+  },
+  {
+    type: "video",
+    src: `${B}/video/upload/v1798021699/BTS_SETUP_2025_1.mp4`,
+    alt: "FABS 2025 behind-the-scenes setup",
+  },
+  {
+    type: "video",
+    src: `${B}/video/upload/v1798021400/INTERVIEW_LINEUPS_2025_1.mp4`,
+    alt: "FABS 2025 interviews",
+  },
+  {
+    type: "video",
+    src: `${B}/video/upload/v1798021347/EXHIBITION_BOOTH_2025.mp4`,
+    alt: "FABS 2025 exhibition booths",
   },
 ];
 

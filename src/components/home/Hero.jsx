@@ -8,7 +8,8 @@ export default function Hero() {
       {/* Background video: autoplays, muted, loops on all screen sizes */}
       <video
         className="absolute inset-0 h-full w-full object-cover"
-        src="/media/fabsvideo2.mp4"
+        src="https://res.cloudinary.com/kalowxni/video/upload/v1798021251/FABS_2025_HIGHLIGHTS_1_1.mp4"
+        poster="https://res.cloudinary.com/kalowxni/video/upload/so_0,f_auto,q_auto,w_1600/v1798021251/FABS_2025_HIGHLIGHTS_1_1.jpg"
         autoPlay
         muted
         loop
